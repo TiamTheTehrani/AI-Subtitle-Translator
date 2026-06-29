@@ -19,7 +19,7 @@ AI-powered translation of `.srt` subtitle files. Preserves all original timestam
 ```
 subtitle_translator/
   __init__.py      Package metadata
-  __main__.py      Entry point for `python -m subtitle_translator`
+  __main__.py      Entry point for `python3 -m subtitle_translator`
   config.py        TranslationConfig dataclass + default prompt template
   parser.py        SRT parsing, text extraction, tag handling
   llm.py           OpenAI-compatible API client
@@ -40,7 +40,7 @@ subtitle_translator/
 ```bash
 git clone https://github.com/TiamTheTehrani/subtitle-translator.git
 cd subtitle-translator
-pip install .
+pip3 install .
 ```
 
 ### Development
@@ -48,7 +48,7 @@ pip install .
 ```bash
 git clone https://github.com/TiamTheTehrani/subtitle-translator.git
 cd subtitle-translator
-pip install -e ".[dev]"
+pip3 install -e ".[dev]"
 pytest
 ```
 
@@ -57,7 +57,7 @@ pytest
 ### Basic
 
 ```bash
-python -m subtitle_translator input.srt
+python3 -m subtitle_translator input.srt
 ```
 
 This produces `input_translated.srt` in the current directory.
@@ -65,7 +65,7 @@ This produces `input_translated.srt` in the current directory.
 ### Full options
 
 ```bash
-python -m subtitle_translator input.srt \
+python3 -m subtitle_translator input.srt \
     --output translated.srt \
     --source-lang English \
     --target-lang Persian \
@@ -79,19 +79,19 @@ python -m subtitle_translator input.srt \
 
 ```bash
 export SRT_API_KEY="your-key-here"
-python -m subtitle_translator input.srt
+python3 -m subtitle_translator input.srt
 ```
 
 Or pass it directly:
 
 ```bash
-python -m subtitle_translator input.srt --api-key "your-key-here"
+python3 -m subtitle_translator input.srt --api-key "your-key-here"
 ```
 
 ### With OpenAI
 
 ```bash
-python -m subtitle_translator input.srt \
+python3 -m subtitle_translator input.srt \
     --api-url https://api.openai.com/v1/chat/completions \
     --model gpt-4o \
     --api-key sk-...
@@ -100,7 +100,7 @@ python -m subtitle_translator input.srt \
 ### With Ollama (local)
 
 ```bash
-python -m subtitle_translator input.srt \
+python3 -m subtitle_translator input.srt \
     --api-url http://localhost:11434/v1/chat/completions \
     --model llama3
 ```
